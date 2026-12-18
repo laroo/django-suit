@@ -34,6 +34,14 @@ jobs:
       - name: Run tests
         run: python manage.py test
 
+  tests:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if the matrix failed
+        run: test "${{ needs.test.result }}" = "success"
+
   tag:
     if: github.ref == 'refs/heads/master'
     needs: test
