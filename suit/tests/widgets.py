@@ -2,7 +2,7 @@ from django.test import TestCase
 from suit.widgets import LinkedSelect, HTML5Input, EnclosedInput, \
     NumberInput, SuitDateWidget, SuitTimeWidget, SuitSplitDateTimeWidget, \
     AutosizedTextarea
-from django.utils.translation import ugettext as _
+from django.utils.translation import gettext as _
 from django.templatetags.static import static
 from suit import utils
 
@@ -77,10 +77,17 @@ class WidgetsTestCase(TestCase):
                    'input-small " name="sdw" placeholder="Date" ' \
                    'size="10" type="text" /><span class="add-on"><i ' \
                    'class="icon-calendar"></i></span></div>'
-        else:
+        elif django_version < (4, 0):
             return '<div class="input-append suit-date"><input type="text" name="sdw" ' \
                    'value="" class="vDateField input-small " size="10" placeholder="Date" />' \
                    '<span class="add-on"><i class="icon-calendar"></i></span></div>'
+        else:
+            return '<div class="input-append suit-date"><p class="date"><input type="text" ' \
+                   'name="sdw" value="" class="vDateField input-small " size="10" ' \
+                   'placeholder="Date"%s></p><span class="add-on">' \
+                   '<i class="icon-calendar"></i></span></div>' % (
+                       ' aria-describedby="id_sdw_timezone_warning_helptext"'
+                       if django_version >= (6, 0) else '')
 
     def test_SuitDateWidget_output(self):
         sdw = SuitDateWidget(attrs={'placeholder': 'Date'})
@@ -110,11 +117,18 @@ class WidgetsTestCase(TestCase):
                    'class="vTimeField input-small " name="sdw" ' \
                    'placeholder="Time" size="8" type="text" /><span ' \
                    'class="add-on"><i class="icon-time"></i></span></div>'
-        else:
+        elif django_version < (4, 0):
             return '<div class="input-append suit-date suit-time"><input ' \
                    'type="text" name="sdw" value="" class="vTimeField input-small " ' \
                    'size="8" placeholder="Time" /><span class="add-on">' \
                    '<i class="icon-time"></i></span></div>'
+        else:
+            return '<div class="input-append suit-date suit-time"><p class="time"><input ' \
+                   'type="text" name="sdw" value="" class="vTimeField input-small " ' \
+                   'size="8" placeholder="Time"%s></p><span class="add-on">' \
+                   '<i class="icon-time"></i></span></div>' % (
+                       ' aria-describedby="id_sdw_timezone_warning_helptext"'
+                       if django_version >= (6, 0) else '')
 
     def test_SuitTimeWidget_output(self):
         sdw = SuitTimeWidget(attrs={'placeholder': 'Time'})
@@ -128,11 +142,19 @@ class WidgetsTestCase(TestCase):
             dwo = self.get_SuitDateWidget_output().replace('sdw', 'sdw_0')
             two = self.get_SuitTimeWidget_output().replace('sdw', 'sdw_1')
             return '<div class="datetime">%s %s</div>' % (dwo, two)
-        else:
+        elif django_version < (4, 0):
             return '<div class="datetime"><input type="text" name="sdw_0" ' \
                    'class="vDateField input-small " size="10" placeholder="Date" ' \
                    '/><input type="text" name="sdw_1" class="vTimeField input-small " ' \
                    'size="8" placeholder="Time" /></div>'
+        else:
+            return '<div class="datetime"><p class="date"><input type="text" name="sdw_0" ' \
+                   'class="vDateField input-small " size="10" placeholder="Date"%s></p>' \
+                   '<p class="time"><input type="text" name="sdw_1" ' \
+                   'class="vTimeField input-small " size="8" placeholder="Time"%s></p>' \
+                   '</div>' % tuple(
+                       ' aria-describedby="id_sdw_%d_timezone_warning_helptext"' % i
+                       if django_version >= (6, 0) else '' for i in (0, 1))
 
     def test_SuitSplitDateTimeWidget(self):
         ssdtw = SuitSplitDateTimeWidget()
@@ -163,5 +185,4 @@ class WidgetsTestCase(TestCase):
         txt = AutosizedTextarea()
         js_url = static('suit/js/jquery.autosize-min.js')
         self.assertHTMLEqual(str(txt.media),
-                             '<script type="text/javascript" src="%s"></script>'
-                             % js_url)
+                             '<script src="%s"></script>' % js_url)
