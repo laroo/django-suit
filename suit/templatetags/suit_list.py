@@ -161,7 +161,7 @@ def pagination(cl):
         }
 
     pagination_required = (not cl.show_all or not cl.can_show_all) and cl.multi_page
-    page_range = cl.paginator.get_elided_page_range(cl.page_num) if pagination_required else []
+    page_range = list(cl.paginator.get_elided_page_range(cl.page_num)) if pagination_required else []
     need_show_all_link = cl.can_show_all and not cl.show_all and cl.multi_page
     return {
         'cl': cl,
