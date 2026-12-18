@@ -3,6 +3,7 @@ import random
 
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
+from django.utils import timezone
 
 from demo.models import City, Continent, Country, Showcase
 
@@ -90,7 +91,7 @@ class Command(BaseCommand):
                     textfield='AutosizedTextarea example text.\n' * (i + 1),
                     date=datetime.date.today(),
                     time_only=datetime.time(9 + i, 30),
-                    date_and_time=datetime.datetime.now(),
+                    date_and_time=timezone.now(),
                     boolean=i % 2 == 0,
                     horizontal_choices=(i % 4) + 1,
                     vertical_choices=(i % 3) + 1,
