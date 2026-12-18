@@ -1,9 +1,8 @@
-from django.conf.urls import patterns, include, url
 from django.contrib import admin
+from django.urls import re_path
 
 admin.autodiscover()
 
-urlpatterns = patterns('',
-    # Examples for custom menu
-    url(r'^', include(admin.site.urls)),
-)
+urlpatterns = [
+    re_path(r'^', admin.site.urls),
+]

@@ -28,6 +28,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
 ]
 
 if django.VERSION < (1, 10):
@@ -89,3 +90,5 @@ except ImportError:  # Django 1.9+
 
 SUIT_CONFIG = {}
 TEST_RUNNER = 'suit.tests.SuitTestRunner'
+
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
