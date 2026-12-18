@@ -1,84 +1,103 @@
-This is a mirror of the fork of the fork maintained in https://gitlab.tudelft.nl/mheijink/django-suit. I keep getting connection issues with gitlab.tudelft.nl, hence this mirror!
+=======================
+Django Suit (fork)
+=======================
 
+.. image:: https://github.com/laroo/django-suit/actions/workflows/tests.yml/badge.svg
+   :target: https://github.com/laroo/django-suit/actions/workflows/tests.yml
+
+**Modern theme for Django admin interface**, forked from the unmaintained
+upstream `darklow/django-suit <https://github.com/darklow/django-suit>`_
+(via `mheijink/django-suit <https://gitlab.tudelft.nl/mheijink/django-suit>`_
+on GitLab, originally a mirror of `mhindery/django-suit
+<https://github.com/mhindery/django-suit>`_).
+
+Compatibility
+=============
+
+=============== ===================
+Django          Python
+=============== ===================
+4.2             3.11 - 3.13
+5.2             3.11 - 3.14
+6.0             3.12 - 3.14
+=============== ===================
+
+The test matrix runs on GitHub Actions for every push and pull request.
+
+Installation
+============
+
+The package is not published on PyPI; install it from git:
+
+.. code-block:: bash
+
+    pip install "django-suit @ git+https://github.com/laroo/django-suit@master"
+
+Or pin a release tag, e.g. ``@v0.4.0``.
+
+Setup
+=====
+
+Add ``'suit'`` to ``INSTALLED_APPS`` **before** ``'django.contrib.admin'``:
+
+.. code-block:: python
+
+    INSTALLED_APPS = [
+        'suit',
+        'django.contrib.admin',
+        ...
+    ]
+
+Optionally configure ``SUIT_CONFIG`` in settings (admin name, menu icons,
+menu ordering, search url):
+
+.. code-block:: python
+
+    SUIT_CONFIG = {
+        'ADMIN_NAME': 'My Admin',
+        'MENU_ICONS': {'auth': 'icon-lock'},
+    }
+
+Demo project
+============
+
+A kitchen-sink demo exercising the widgets, form tabs, sortables, menu and
+list filters lives in ``demo/``:
+
+.. code-block:: bash
+
+    cd demo
+    pip install -r requirements.txt
+    pip install -e ..
+    python manage.py migrate
+    python manage.py seed_demo
+    python manage.py runserver
+
+Open http://127.0.0.1:8000/admin/ and log in with ``admin`` / ``admin``.
+
+Screenshots
 ===========
-Project status
-===========
 
-This is a fork of the unmaintaned upstream `django-suit <https://github.com/darklow/django-suit>`_ project. The `develop` branch is compatible with the latest Django versions, other branches were left as-is on the moment of forking.
+.. image:: docs/screenshots/admin_index.png
+   :alt: Admin index with menu
 
-Install this using pip and direct github, it is not published on pypi as separate package currently:
+.. image:: docs/screenshots/country_changelist.png
+   :alt: Changelist with filters and date hierarchy
 
-```
-pip install https://github.com/mhindery/django-suit/archive/develop.zip
-```
+.. image:: docs/screenshots/country_changeform_general.png
+   :alt: Change form with tabs and widgets
 
-===========
-Django Suit
-===========
+.. image:: docs/screenshots/showcase_changeform.png
+   :alt: Widget kitchen sink
 
-**Modern theme for Django admin interface**.
-
-Django Suit is alternative theme/skin/extension for `Django <http://www.djangoproject.com>`_ administration interface.
+Upstream documentation
+======================
 
 * Project home: http://djangosuit.com/
 * Live demo: http://djangosuit.com/admin/
-
 
 License
 =======
 
 * Django Suit is licensed under `Creative Commons Attribution-NonCommercial 3.0 <http://creativecommons.org/licenses/by-nc/3.0/>`_ license.
-* Licence and pricing: http://djangosuit.com/pricing/
-
-
-Docs & Support
-==============
-
-* Documentation: http://django-suit.readthedocs.org/
-* Support: http://djangosuit.com/support/
-* `Demo app <http://djangosuit.com/admin/>`_ repository is here: `django-suit-examples <https://github.com/darklow/django-suit-examples>`_
-* IRC Channel: Feel free to join us at ``#django-suit`` on ``irc.freenode.net`` for a chat
-* Follow `on Twitter <http://twitter.com/DjangoSuit>`_ to get latest news
-
-Changelog
-=========
-
-See `CHANGELOG.rst <https://github.com/darklow/django-suit/blob/develop/CHANGELOG.rst>`_.
-
-
-Contributing
-============
-
-See `Contributing documentation <http://django-suit.readthedocs.org/en/develop/contributing.html>`_
-
-
-Build Status
-============
-
-Django Suit uses Travis CI to perform tests on different Django and Python versions.
-
-Tested using Python: 2.5-3.4. Django: 1.4-1.10. Develop / Master:
-
-.. |develop| image:: https://travis-ci.org/darklow/django-suit.png?branch=develop
-   :alt: Build Status - develop branch
-   :target: http://travis-ci.org/darklow/django-suit
-
-.. |master| image:: https://travis-ci.org/darklow/django-suit.png?branch=master
-   :alt: Build Status - master branch
-   :target: http://travis-ci.org/darklow/django-suit
-
-|develop| |master|
-
-
-Preview
-=======
-
-.. image:: https://raw.github.com/darklow/django-suit/develop/docs/_static/img/django-suit.png
-   :alt: Django Suit Preview
-   :target: http://djangosuit.com/admin/
-
-
-v2.0-dev
-========
-
-Check out new v2.0-dev version notes: https://github.com/darklow/django-suit/issues/475
+* Licence Summary: http://creativecommons.org/licenses/by-nc/3.0/

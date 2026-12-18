@@ -4,6 +4,27 @@ Changelog
 Only important changes are mentioned below. See `commit log <https://github.com/darklow/django-suit/commits/develop>`_, `closed issues <https://github.com/darklow/django-suit/issues?direction=desc&sort=updated&state=closed>`_ and `closed pull
 requests <https://github.com/darklow/django-suit/pulls?q=sort%3Aupdated-desc+is%3Apr+is%3Aclosed>`_ for full changes.
 
+v0.4.0 (2026-12-18)
+--------------------
+
+* [Feature] Django 4.2, 5.2 and 6.0 support; Python 3.11-3.14.
+* [Fix] Replaced APIs removed in Django 4/5: ``force_text``, ``ugettext``,
+  ``python_2_unicode_compatible``, ``patterns()``/``url()``, ``staticfiles``.
+* [Fix] ``pagination()`` wraps ``get_elided_page_range()`` in a list.
+* [Chore] GitHub Actions test matrix and automatic version tagging.
+* [Chore] Kitchen-sink ``demo/`` project for UI testing.
+
+v0.3.3 (2026-12-18)
+--------------------
+
+* [Chore] GitHub Actions test matrix: Django 4.2/5.2/6.0 x Python 3.11/3.13/3.14.
+
+v0.3.2 (2025-05-15)
+--------------------
+
+* [Fix] Template fixes for newer Django versions (``fieldset.html``, ``length_is``).
+* [Chore] README describes this mirror of the gitlab.tudelft.nl fork.
+
 v.0.3.1 (2022-09-01)
 
 * [Fix] Django 4 compatibility fixes. Thanks to @jorenham for `#1 <https://github.com/mhindery/django-suit/pull/1>`_.
