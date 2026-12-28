@@ -72,6 +72,19 @@ menu ordering, search url):
         'MENU_ICONS': {'auth': 'icon-lock'},
     }
 
+Documentation
+=============
+
+https://laroo.github.io/django-suit/
+
+GitHub Actions publishes the docs of ``master`` and of each release from
+``v0.4.4``. To build the same site locally:
+
+.. code-block:: bash
+
+    pip install -r docs/requirements.txt
+    docs/build_site.sh
+
 Demo project
 ============
 

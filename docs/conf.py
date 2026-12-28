@@ -17,7 +17,6 @@ try:
     import sphinx_rtd_theme
 
     html_theme = 'sphinx_rtd_theme'
-    html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 except ImportError:
     html_theme = 'default'
 
@@ -56,7 +55,10 @@ copyright = u'2013, Kaspars Sprogis (darklow)'
 # built documents.
 #
 # The short X.Y version.
-version = '0.3.1'
+sys.path.insert(0, os.path.abspath('..'))
+from suit import VERSION
+
+version = VERSION
 # The full version, including alpha/beta/rc tags.
 release = version
 
@@ -250,3 +252,9 @@ texinfo_documents = [
 
 # How to display URL addresses: 'footnote', 'no', or 'inline'.
 #texinfo_show_urls = 'footnote'
+
+# Set by build_site.sh for the version menu.
+html_context = {
+    'versions': os.environ.get('DOCS_VERSIONS', '').split(),
+    'current_version': os.environ.get('DOCS_CURRENT', ''),
+}

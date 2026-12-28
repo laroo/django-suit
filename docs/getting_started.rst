@@ -5,9 +5,11 @@ Installation
 ------------
 
 
-1. You can get stable version of Django Suit by using pip or easy_install::
+1. This fork is not published on PyPI. Install a release tag from git:
 
-    pip install django-suit==0.2.28
+   .. parsed-literal::
+
+      pip install "django-suit @ git+https\://github.com/laroo/django-suit@v\ |release|"
 
 2. You will need to add the ``'suit'`` application to the ``INSTALLED_APPS`` setting of your Django project ``settings.py`` file.::
 
@@ -58,20 +60,9 @@ Deployment with Django Suit should not be different than any other Django applic
 .. note:: If you deploy your project with Apache or ``Debug=False`` don't forget to run ``./manage.py collectstatic``
 
 
-Develop branch
---------------
+Development version
+-------------------
 
-`Develop branch <https://github.com/darklow/django-suit/commits/develop>`_ is considered as release candidate version. Check `commits <https://github.com/darklow/django-suit/commits/develop>`_ and `changelog <https://github.com/darklow/django-suit/blob/develop/CHANGELOG.rst>`_ of develop branch first, before installing develop version. It is quite stable and always tested, but can contain some flaws or behaviour changes too. To install latest develop version use::
+To install the latest unreleased code, use the ``master`` branch::
 
-  pip uninstall django-suit
-  pip install https://github.com/darklow/django-suit/tarball/develop
-
-
-v2-dev branch
--------------
-
-`v2-dev branch <https://github.com/darklow/django-suit/issues/475>`_ is a complete rewrite using Bootstrap v4. It is still in development and this documentation doesn't match v2-dev. Read more about v2 `here <https://github.com/darklow/django-suit/issues/475>`_. To install latest v2 version use::
-
-  pip uninstall django-suit
-  pip install https://github.com/darklow/django-suit/tarball/v2
-
+  pip install "django-suit @ git+https://github.com/laroo/django-suit@master"
