@@ -54,12 +54,12 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Bump version and push tag
-        uses: anothrNick/github-tag-action@1.70.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WITH_V: true
-          DEFAULT_BUMP: patch
-          RELEASE_BRANCHES: master
+      - name: Tag the release if VERSION has no tag yet
+        run: |
+          tag="v$(python3 -c 'import suit; print(suit.VERSION)')"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+            echo "::notice::$tag already exists. Bump VERSION in suit/__init__.py to release."
+          else
+            git tag "$tag"
+            git push origin "refs/tags/$tag"
+          fi

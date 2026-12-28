@@ -27,13 +27,27 @@ The test matrix runs on GitHub Actions for every push and pull request.
 Installation
 ============
 
-The package is not published on PyPI; install it from git:
+The package is not published on PyPI. Install a release tag from git.
+
+pip:
 
 .. code-block:: bash
 
-    pip install "django-suit @ git+https://github.com/laroo/django-suit@master"
+    pip install "django-suit @ git+https://github.com/laroo/django-suit@v0.4.4"
 
-Or pin a release tag, e.g. ``@v0.4.0``.
+Poetry:
+
+.. code-block:: bash
+
+    poetry add "django-suit @ git+https://github.com/laroo/django-suit@v0.4.4"
+
+uv:
+
+.. code-block:: bash
+
+    uv add "django-suit @ git+https://github.com/laroo/django-suit@v0.4.4"
+
+Use ``@master`` instead of the tag for the latest unreleased code.
 
 Setup
 =====
@@ -93,8 +107,18 @@ Screenshots
 Upstream documentation
 ======================
 
-* Project home: http://djangosuit.com/
-* Live demo: http://djangosuit.com/admin/
+These were the links of the original project. They are offline and kept only
+for reference:
+
+* Project home: ``http://djangosuit.com/``
+* Live demo: ``http://djangosuit.com/admin/``
+
+Releasing
+=========
+
+Update ``VERSION`` in ``suit/__init__.py`` and add an entry to
+``CHANGELOG.rst``. After the merge to ``master``, GitHub Actions creates the
+matching ``v<VERSION>`` tag. If the tag already exists, no tag is created.
 
 License
 =======
