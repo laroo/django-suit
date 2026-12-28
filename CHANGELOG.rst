@@ -4,6 +4,12 @@ Changelog
 Only important changes are mentioned below. See `commit log <https://github.com/darklow/django-suit/commits/develop>`_, `closed issues <https://github.com/darklow/django-suit/issues?direction=desc&sort=updated&state=closed>`_ and `closed pull
 requests <https://github.com/darklow/django-suit/pulls?q=sort%3Aupdated-desc+is%3Apr+is%3Aclosed>`_ for full changes.
 
+v0.4.4 (2026-12-28)
+--------------------
+
+* [Fix] Setuptools warnings about missing packages and the license classifier.
+* [Fix] Release tags now follow ``VERSION``. Tags v0.4.1 - v0.4.3 report version 0.4.0.
+
 v0.4.0 (2026-12-18)
 --------------------
 
