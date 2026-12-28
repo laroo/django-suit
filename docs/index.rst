@@ -8,38 +8,30 @@ About
 
 Django Suit is alternative theme/skin/extension for `Django <http://www.djangoproject.com>`_ admin app (administration interface).
 
-.. |master| image:: https://travis-ci.org/darklow/django-suit.png?branch=master
-   :alt: Build Status - master branch
-   :target: http://travis-ci.org/darklow/django-suit
+This is the documentation of the `laroo/django-suit <https://github.com/laroo/django-suit>`_ fork. The website and demo of the original project (``djangosuit.com``) are offline, so links to them no longer work.
 
 Licence
 -------
 
 * Django Suit is licensed under `Creative Commons Attribution-NonCommercial 3.0 <http://creativecommons.org/licenses/by-nc/3.0/>`_ license.
-* See licence and pricing: http://djangosuit.com/pricing/
 
 
 Resources
 ---------
 
-* Home page: http://djangosuit.com
-* Demo: http://djangosuit.com/admin/
-* Licence and Pricing: http://djangosuit.com/pricing/
-* Github: https://github.com/darklow/django-suit
-* Demo app on Github: https://github.com/darklow/django-suit-examples
-* Changelog: `Changelog.rst <https://github.com/darklow/django-suit/blob/develop/CHANGELOG.rst>`_
-* Supports: Django 1.4-2.0. Python: 2.6-3.4 |master|
+* Github: https://github.com/laroo/django-suit
+* Demo project: `demo/ <https://github.com/laroo/django-suit/tree/master/demo>`_
+* Changelog: `CHANGELOG.rst <https://github.com/laroo/django-suit/blob/master/CHANGELOG.rst>`_
+* Supported versions: `Compatibility <https://github.com/laroo/django-suit#compatibility>`_
+* Original project: https://github.com/darklow/django-suit
 * `Supported apps`_
 
 
 Preview
 -------
 
-Click on screenshot for live demo:
-
-  .. image:: https://raw.github.com/darklow/django-suit/develop/docs/_static/img/django-suit.png
-     :alt: Django Suit Preview
-     :target: http://djangosuit.com/admin/
+.. image:: _static/img/django-suit.png
+   :alt: Django Suit Preview
 
 
 Getting Started
@@ -133,13 +125,13 @@ JavaScript and CSS
 Support
 =======
 
-* Github: Use `django-suit github issues <https://github.com/darklow/django-suit/issues>`_, if you have any problems using Django Suit.
+* Github: Use `django-suit github issues <https://github.com/laroo/django-suit/issues>`_, if you have any problems using Django Suit.
 
 
 Examples
 --------
 
-Besides documentation examples, Django Suit `demo application <http://djangosuit.com/admin/>`_ source code is also available on separate github repository: `django-suit-examples <https://github.com/darklow/django-suit-examples>`_. If you see anything in demo application, you can always go to this repository and see implementation and code in one of ``models.py`` or ``admin.py`` files
+See the `demo project <https://github.com/laroo/django-suit/tree/master/demo>`_ for working examples of the features in this documentation.
 
 
 Supported apps
